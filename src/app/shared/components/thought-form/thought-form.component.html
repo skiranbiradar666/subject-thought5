@@ -1,0 +1,78 @@
+
+
+
+
+
+<div class="row">
+    <div class="col-12 mt-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="text-dark">{{isInEditMode ? 'Update Thought' : 'Add Motivational Thought'}}</h2>
+                <form [formGroup]="thoughtForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                        <label for="thought" class="font-weight-bold">Thought <sup class="text-danger">*</sup></label>
+                        <input 
+                        formControlName="thought"
+                        type="text" class="form-control" id="thought">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="font-weight-bold">Image URL <sup class="text-danger">*</sup></label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            formControlName="imageUrl"
+                            placeholder="https://images.unsplash.com/..."
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thoughtId" class="font-weight-bold">Thought ID <sup class="text-danger">*</sup></label>
+                        <select class="form-control" type="text" formControlName="thoughtId" id="thoughtId">
+                            <option [ngValue]="1">"1"</option>
+                            <option [ngValue]="2">"2"</option>
+                            <option [ngValue]="3">"3"</option>
+                            <option [ngValue]="4">"4"</option>
+                            <option [ngValue]="5">"5"</option>
+                            </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="font-weight-bold">Category <sup class="text-danger">*</sup></label>
+                        <select class="form-control" formControlName="category">
+                            <option value="">Select category</option>
+                            <option>Self Growth</option>
+                            <option>Discipline</option>
+                            <option>Mindset</option>
+                            <option>Motivation</option>
+                            <option>Consistency</option>
+                        </select>
+                    </div>
+                    <button 
+                    *ngIf="!isInEditMode"
+                    mat-raised-button color="accent" class="btn-block">
+                        Save Thought
+                    </button>
+                    <button 
+                    type="button"
+                    (click)="onUpdate()"
+                    *ngIf="isInEditMode"
+                    mat-raised-button color="accent" class="btn-block">
+                        Update Thought
+                    </button>
+                    
+                    
+            </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

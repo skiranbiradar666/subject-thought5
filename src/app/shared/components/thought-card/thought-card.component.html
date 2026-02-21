@@ -1,0 +1,33 @@
+
+
+
+
+
+<div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let t of thoughtArr; trackBy : trackByThought">
+        <div class="card h-100">
+            <div class="card-header">
+                <h2 class="m-0">{{t.category}}</h2>
+            </div>
+            <div class="card-body">
+                <div class="image-wrapper">
+                    <img [src]="t.imageUrl" [alt]="t.imageUrl" [title]="t.imageUrl">
+                </div>
+                <p class="m-0 content"><strong>{{t.thought}}</strong></p>
+                
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button 
+                (click)="onEdit(t)"
+                mat-raised-button color="primary">Edit</button>
+                <button 
+                (click)="onRemove(t.id)"
+                 mat-raised-button color="warn">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
